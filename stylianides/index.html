@@ -611,6 +611,26 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
   #sc th,#sc td{padding:12px 10px}
 }
 .cs-h{font-size:16px;font-weight:600;color:var(--ink)}
+.tbl-wrap{overflow-y:hidden}
+
+.fh{display:block;font-size:13px;color:var(--gray-500);line-height:1.4;margin-top:2px}
+.calc .field+.field{margin-top:18px}
+.rc{background:var(--paper);border-radius:14px;padding:4px 22px;margin-top:12px}
+.rc-r{display:grid;grid-template-columns:1fr auto 110px;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.rc-r em{font-style:normal;color:var(--gray-500);font-size:14px;white-space:nowrap}
+.rc-r strong{font-weight:600}
+.rc-r b{font-weight:600;text-align:right;white-space:nowrap}
+.rc-tot{border-bottom:0;font-size:17px;font-weight:600}
+.rc-tot b{color:var(--accent);font-size:20px}
+.rc-tot.neg b{color:var(--ink)}
+@media (max-width:620px){
+  .rc{padding:4px 16px}
+  .rc-r{grid-template-columns:1fr auto;gap:2px 12px}
+  .rc-r em{grid-column:1;grid-row:2;white-space:normal}
+  .rc-r b{grid-column:2;grid-row:1/3;align-self:center}
+}
+.fixed{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--gray-700)}
+.fixed b{font-size:14px;color:var(--ink)}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -892,28 +912,25 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
 
     <div class="rule"></div>
     <h3 style="font-size:24px;font-weight:500"><span class="ru">Посчитайте сами: расходы на продажу жилья</span><span class="en">Run the numbers: the cost of selling homes</span></h3>
-    <p class="muted mt-s"><span class="ru">Меняйте четыре параметра, и расчёт обновится. Считаем на всё жильё в продаже: около €95 млн по ценам с сайта, без НДС; срок 3 года; своё сопровождение покупателя 2%; средний чек €500 тыс., маржа 30%. Офисы в расчёт не входят: они продаются адресно.</span><span class="en">Change the four inputs and the numbers update. We count all homes for sale: about €95M at website prices, excl. VAT; 3 years; in-house buyer support at 2%; average ticket €500k, margin 30%. Offices are not included: they are sold through targeted outreach.</span></p>
+    <p class="muted mt-s"><span class="ru">Двигайте ползунки, и расчёт обновится. Считаем на жильё до €700 тыс.: средний чек €500 тыс., в продаже 63 квартиры. Офисы в расчёт не входят: они продаются адресно.</span><span class="en">Move the sliders and the numbers update. We count homes under €700k: average ticket €500k, 63 units for sale. Offices are not included: they are sold through targeted outreach.</span></p>
     <div class="calc">
       <div class="inputs">
-        <input type="hidden" id="p" value="95"><div class="field"><label><span class="ru">Какая часть жилья продаётся через свой маркетинг</span><span class="en">Share of homes sold through own marketing</span></label><div class="row"><input type="range" id="sh" min="5" max="50" step="5" value="20"><output id="sho"></output></div></div>
-        <input type="hidden" id="y" value="3"><div class="field"><label><span class="ru">Бюджет на маркетинг в год, €k: реклама, подрядчики и руководство маркетингом</span><span class="en">Marketing budget per year, €k: ads, contractors and marketing leadership</span></label><div class="row"><input type="range" id="b" min="20" max="300" step="10" value="80"><output id="bo"></output></div></div>
-        <div class="field"><label><span class="ru">Комиссия агенту сейчас</span><span class="en">Current agent commission</span></label><div class="row"><input type="range" id="c0" min="2" max="8" step="0.5" value="5"><output id="c0o"></output></div></div>
-        <div class="field"><label><span class="ru">Внешний агент за готового клиента</span><span class="en">External agent for a ready client</span></label><div class="row"><input type="range" id="c1" min="0" max="5" step="0.5" value="3"><output id="c1o"></output></div></div>
-        <input type="hidden" id="c2" value="2"><input type="hidden" id="t" value="500"><input type="hidden" id="m" value="30"></div>
+        <input type="hidden" id="c0" value="5"><input type="hidden" id="t" value="500"><input type="hidden" id="m" value="30"><input type="hidden" id="u" value="63">
+        <div class="field"><label><span class="ru">Срок расчёта</span><span class="en">Period</span></label><div class="row"><input type="range" id="y" min="1" max="3" step="1" value="3"><output id="yo"></output></div></div>
+        <div class="field"><label><span class="ru">Бюджет на маркетинг в год</span><span class="en">Marketing budget per year</span></label><small class="fh"><span class="ru">реклама, подрядчики и руководство маркетингом</span><span class="en">ads, contractors and marketing leadership</span></small><div class="row"><input type="range" id="b" min="50" max="150" step="10" value="80"><output id="bo"></output></div></div>
+        <div class="field"><label><span class="ru">Сколько стоит привлечь одного покупателя</span><span class="en">Cost to attract one buyer</span></label><small class="fh"><span class="ru">не заявка, а покупатель, который купил. Пока это гипотеза: первая кампания покажет стоимость заявки, а стоимость покупателя станет понятна по первым сделкам</span><span class="en">not a lead but a buyer who bought. For now a hypothesis: the first campaign shows the cost per lead, and the cost per buyer becomes clear from the first deals</span></small><div class="row"><input type="range" id="cac" min="2" max="15" step="1" value="10"><output id="caco"></output></div></div>
+        <div class="field"><label><span class="ru">Свой отдел продаж CCS</span><span class="en">CCS in-house sales team</span></label><small class="fh"><span class="ru">зарплата и бонусы менеджеров в пересчёте на сделку</span><span class="en">managers’ salaries and bonuses per deal</span></small><div class="row"><input type="range" id="cm" min="0" max="3" step="0.5" value="1.5"><output id="cmo"></output></div></div>
+        <div class="fixed"><span class="ru">Агентство недвижимости</span><span class="en">Real estate agency</span><b>5%</b></div>
+      </div>
       <div>
-        <h4 class="cs-h"><span class="ru">1. Покупатель пришёл без агента: экономия на комиссии</span><span class="en">1. The buyer comes without an agent: commission saving</span></h4>
-        <div class="tbl-wrap" style="margin-top:12px">
-          <table id="sc">
-            <thead><tr><th><span class="ru">Сценарий</span><span class="en">Scenario</span></th><th class="r"><span class="ru">Комиссия</span><span class="en">Commission</span></th><th class="r"><span class="ru">Маркетинг</span><span class="en">Marketing</span></th><th class="r"><span class="ru">Итого</span><span class="en">Total</span></th><th class="r"><span class="ru">Экономия</span><span class="en">Saving</span></th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
+        <h4 class="cs-h"><span class="ru">1. Покупатель пришёл от нашего маркетинга</span><span class="en">1. The buyer came through our marketing</span></h4>
+        <div class="rc" id="rc"></div>
         <div class="bars" id="bars"></div>
-        <h4 class="cs-h mt-m"><span class="ru">2. Покупатель всё равно пришёл с агентом: окупают дополнительные продажи</span><span class="en">2. The buyer still comes with an agent: extra sales pay it back</span></h4>
+        <h4 class="cs-h mt-m"><span class="ru">2. Покупатель всё равно пришёл через агентство</span><span class="en">2. The buyer still came through an agency</span></h4>
         <div class="callout mt-s"><p id="concl"></p></div>
       </div>
     </div>
-    <p class="small mt-s"><span class="ru">Иллюстрация, не прогноз продаж. Доля 20% — гипотеза: считаем её от стоимости всего жилья в продаже. Гибрид — половина таких продаж через внешнего агента, половина со своим сопровождением. Маржу считаем до комиссии агенту. При сравнении учитываются текущие расходы на маркетинг, НДС, сорванные сделки и внутренние ресурсы: это уточняем в первый месяц работы.</span><span class="en">Illustration, not a sales forecast. The 20% share is a hypothesis, taken from the value of all homes for sale. Hybrid means half of these sales through an external agent and half with in-house support. Margin is taken before agent commission. A full comparison accounts for current marketing spend, VAT, failed deals and internal resources; we refine these in the first month of work.</span></p>
+    <p class="small mt-s"><span class="ru">Иллюстрация, не прогноз продаж. Стоимость привлечения покупателя — гипотеза. Маржа 30% до комиссии агенту. В полном расчёте учитываем текущие расходы на маркетинг, НДС, сорванные сделки и внутренние ресурсы: это уточняем в первый месяц работы.</span><span class="en">Illustration, not a sales forecast. The cost to attract a buyer is a hypothesis. Margin 30% before agent commission. A full calculation accounts for current marketing spend, VAT, failed deals and internal resources; we refine these in the first month of work.</span></p>
   </div>
 </section>
 
@@ -1010,7 +1027,7 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
 
   var $=function(id){return document.getElementById(id)};
   function o(id,x){var e=$(id);if(e)e.textContent=x}
-  var ids=['p','sh','y','b','c0','c1','c2','t','m'];
+  var ids=['y','b','cac','cm','c0','t','m','u'];
   function fmt(k){ // k in €k
     var l=root.lang, a=Math.abs(k), s;
     if(a>=1000){s='€'+(k/1000).toFixed(2).replace(/\.?0+$/,'');if(l==='ru')s=s.replace('.',',');s+=(l==='ru'?' млн':'M')}
@@ -1020,43 +1037,33 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
   function render(){
     var v={};ids.forEach(function(i){v[i]=parseFloat($(i).value)});
     var ru=root.lang==='ru';
-    o('po','€'+v.p+(ru?' млн':'M'));
-    o('sho',v.sh+'%');
-    o('yo',v.y);
-    o('bo','€'+v.b+(ru?' тыс.':'k'));
-    ['c0','c1','c2'].forEach(function(i){o(i+'o',(ru?String(v[i]).replace('.',','):v[i])+'%')});
-    o('to','€'+v.t+(ru?' тыс.':'k'));
-    o('mo',v.m+'%');
-    var sales=v.p*1000*v.sh/100; // €k
-    var mk=v.b*v.y;
-    var hy=(v.c1+v.c2)/2;
-    var rows=[
-      {n:ru?'Сейчас: агент '+String(v.c0).replace('.',',')+'%':'Today: agent '+v.c0+'%',c:sales*v.c0/100,mk:0,base:1},
-      {n:ru?'Маркетинг + внешний агент '+String(v.c1).replace('.',',')+'%':'Marketing + external agent '+v.c1+'%',c:sales*v.c1/100,mk:mk},
-      {n:ru?'Маркетинг + своё сопровождение '+String(v.c2).replace('.',',')+'%':'Marketing + in-house support '+v.c2+'%',c:sales*v.c2/100,mk:mk},
-      {n:ru?'Гибрид '+String(hy).replace('.',',')+'%':'Hybrid '+hy+'%',c:sales*hy/100,mk:mk}
+    function pc(x){return (ru?String(x).replace('.',','):x)+'%'}
+    function yrs(n){return ru?(n===1?'год':(n<5?'года':'лет')):(n===1?'year':'years')}
+    function sl(n){var a=n%10,b=n%100;return ru?(a===1&&b!==11?'продажа':(a>=2&&a<=4&&(b<12||b>14)?'продажи':'продаж')):(n===1?'sale':'sales')}
+    o('yo',v.y+' '+yrs(v.y)); o('bo',fmt(v.b)); o('caco',fmt(v.cac)); o('cmo',pc(v.cm));
+    var raw=Math.floor(v.b*v.y/v.cac), n=Math.min(raw,v.u), cap=raw>v.u;
+    var val=n*v.t, ag=val*v.c0/100, own=val*v.cm/100, mk=v.b*v.y, withM=own+mk, save=ag-withM;
+    var R=ru?[
+      ['Покупателей от маркетинга за '+v.y+' '+yrs(v.y), fmt(v.b)+' ÷ '+fmt(v.cac)+' × '+v.y+(cap?' (все квартиры)':''), n+' '+sl(n)+' на '+fmt(val)],
+      ['<strong>Через агентство недвижимости</strong>', 'комиссия '+pc(v.c0), fmt(ag)],
+      ['<strong>Своими силами</strong>', 'маркетинг '+fmt(mk)+' + свой отдел '+pc(v.cm)+' '+fmt(own), fmt(withM)]
+    ]:[
+      ['Buyers from marketing over '+v.y+' '+yrs(v.y), fmt(v.b)+' ÷ '+fmt(v.cac)+' × '+v.y+(cap?' (all units)':''), n+' '+sl(n)+' worth '+fmt(val)],
+      ['<strong>Through a real estate agency</strong>', pc(v.c0)+' commission', fmt(ag)],
+      ['<strong>In-house</strong>', 'marketing '+fmt(mk)+' + own team '+pc(v.cm)+' '+fmt(own), fmt(withM)]
     ];
-    var base=rows[0].c, max=0;
-    rows.forEach(function(r){r.t=r.c+r.mk;r.s=base-r.t;if(r.t>max)max=r.t});
-    var tb=document.querySelector('#sc tbody');tb.innerHTML='';
-    rows.forEach(function(r){
-      var tr=document.createElement('tr');if(!r.base&&r.s>0)tr.className='hl';
-      tr.innerHTML='<td>'+r.n+'</td><td class="r">'+fmt(r.c)+'</td><td class="r">'+(r.mk?fmt(r.mk):'—')+'</td><td class="r"><b>'+fmt(r.t)+'</b></td><td class="r">'+(r.base?'—':(r.s>=0?'':'−')+fmt(Math.abs(r.s)))+'</td>';
-      tb.appendChild(tr);
-    });
-    var bars=$('bars');bars.innerHTML='';
-    rows.forEach(function(r){
-      var d=document.createElement('div');d.className='b'+(r.base?' base':(r.s>0?' good':''));
-      d.innerHTML='<span>'+r.n+'</span><div class="track"><i style="width:'+(r.t/max*100).toFixed(1)+'%"></i></div><span style="text-align:right">'+fmt(r.t)+'</span>';
-      bars.appendChild(d);
-    });
-    var pAg=v.t*(v.m-v.c0)/100, pDir=v.t*v.m/100;
-    var need=Math.max(1,Math.ceil(mk/pAg));
-    function plu(n){var a=n%10,b=n%100;if(a===1&&b!==11)return 'дополнительная продажа';if(a>=2&&a<=4&&(b<12||b>14))return 'дополнительные продажи';return 'дополнительных продаж'}
-    var yr=v.y===1?'год':(v.y<5?'года':'лет');
+    var tot=save>=0
+      ? (ru?['Экономия за '+v.y+' '+yrs(v.y),'≈ '+fmt(save/v.y)+' в год',fmt(save)]:['Saving over '+v.y+' '+yrs(v.y),'≈ '+fmt(save/v.y)+' a year',fmt(save)])
+      : (ru?['Дороже, чем через агентство, на','',fmt(-save)]:['More expensive than an agency by','',fmt(-save)]);
+    $('rc').innerHTML=R.map(function(r){return '<div class="rc-r"><span>'+r[0]+'</span><em>'+r[1]+'</em><b>'+r[2]+'</b></div>'}).join('')+'<div class="rc-r rc-tot'+(save<0?' neg':'')+'"><span>'+tot[0]+'</span><em>'+tot[1]+'</em><b>'+tot[2]+'</b></div>';
+    var mx=Math.max(ag,withM)||1;
+    var B=[[ru?'Через агентство':'Through an agency',ag,' base'],[ru?'Своими силами':'In-house',withM,save>0?' good':'']];
+    $('bars').innerHTML=B.map(function(r){return '<div class="b'+r[2]+'"><span>'+r[0]+'</span><div class="track"><i style="width:'+(r[1]/mx*100).toFixed(1)+'%"></i></div><span style="text-align:right">'+fmt(r[1])+'</span></div>'}).join('');
+    var pAg=v.t*(v.m-v.c0)/100, pDir=v.t*v.m/100, need=Math.max(1,Math.ceil(mk/pAg));
+    function plu(k){var a=k%10,b=k%100;if(a===1&&b!==11)return 'дополнительная продажа';if(a>=2&&a<=4&&(b<12||b>14))return 'дополнительные продажи';return 'дополнительных продаж'}
     $('concl').innerHTML=ru
-      ? 'Бюджет '+fmt(mk)+' за '+v.y+' '+yr+' окупают <strong>'+need+' '+plu(need)+'</strong> по '+fmt(v.t)+' каждая. Одна такая продажа приносит ~'+fmt(pAg)+' прибыли после комиссии агенту '+String(v.c0).replace('.',',')+'% (без агента ~'+fmt(pDir)+'). «Дополнительная» — это покупатель, который увидел и выбрал CCS, а не купил у конкурента.'
-      : 'The '+fmt(mk)+' budget over '+v.y+' years is paid back by <strong>'+need+' extra sale'+(need===1?'':'s')+'</strong> at '+fmt(v.t)+'. Each brings ~'+fmt(pAg)+' profit after a '+v.c0+'% agent commission (~'+fmt(pDir)+' without an agent). An “extra” sale is a buyer who saw and chose CCS instead of a competitor.';
+      ? 'Экономии на комиссии нет, но бюджет '+fmt(mk)+' за '+v.y+' '+yrs(v.y)+' окупают <strong>'+need+' '+plu(need)+'</strong> по '+fmt(v.t)+' каждая. Одна такая продажа приносит ~'+fmt(pAg)+' прибыли после комиссии агентству '+pc(v.c0)+' (без агентства ~'+fmt(pDir)+'). «Дополнительная» — это покупатель, который увидел и выбрал CCS, а не купил у конкурента.'
+      : 'There is no commission saving, but the '+fmt(mk)+' budget over '+v.y+' '+yrs(v.y)+' is paid back by <strong>'+need+' extra sale'+(need===1?'':'s')+'</strong> at '+fmt(v.t)+' each. Each brings ~'+fmt(pAg)+' profit after a '+pc(v.c0)+' agency commission (~'+fmt(pDir)+' without an agency). An “extra” sale is a buyer who saw and chose CCS instead of a competitor.';
   }
   ids.forEach(function(i){$(i).addEventListener('input',render)});
   document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
@@ -1074,7 +1081,7 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
   document.querySelectorAll('section:not(.hero) h2').forEach(function(h){
     var parts=h.querySelectorAll('.ru,.en'); if(parts.length){parts.forEach(split)}else{split(h)} h.classList.add('sw');
   });
-  var sel='section:not(.hero) .num,section:not(.hero) .lead,.sum-r,.grid>*,.mkt,.delay,.callout,.ai-row,table.chk tr,table.tt tr,table.cmp tr,table.mx tr,.bridge,.jr,.jrv-lane,.jr-concl,.sub-h,.tabs,.m-dev,.vtext,.big-claim>*,.calc,.cycle>div,.ticks,.start,.plan,.about>*,.legend,.toc-g>div';
+  var sel='section:not(.hero) .num,section:not(.hero) .lead,.sum-r,.grid>*,.mkt,.delay,.callout,.ai-row,.bridge,.jr,.jrv-lane,.jr-concl,.sub-h,.tabs,.m-dev,.vtext,.big-claim>*,.calc,.cycle>div,.ticks,.start,.plan,.about>*,.legend,.toc-g>div';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(el){el.classList.add('rv');var sib=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('rv')});var k=sib.indexOf(el);if(k>0)el.style.transitionDelay=Math.min(k*80,400)+'ms'});
   var pend=els.concat([].slice.call(document.querySelectorAll('.sw')));
