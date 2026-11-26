@@ -13,3 +13,6 @@
 
 /grownis.css
   Cache-Control: public, max-age=3600
+
+/stylianides/*
+  X-Robots-Tag: noindex, nofollow, noarchive
