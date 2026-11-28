@@ -616,7 +616,7 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
 .fh{display:block;font-size:13px;color:var(--gray-500);line-height:1.4;margin-top:2px}
 .calc .field+.field{margin-top:18px}
 .rc{background:var(--paper);border-radius:14px;padding:4px 22px;margin-top:12px}
-.rc-r{display:grid;grid-template-columns:1fr auto 110px;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.rc-r{display:grid;grid-template-columns:1fr auto minmax(110px,auto);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
 .rc-r em{font-style:normal;color:var(--gray-500);font-size:14px;white-space:nowrap}
 .rc-r strong{font-weight:600}
 .rc-r b{font-weight:600;text-align:right;white-space:nowrap}
@@ -627,10 +627,72 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
   .rc{padding:4px 16px}
   .rc-r{grid-template-columns:1fr auto;gap:2px 12px}
   .rc-r em{grid-column:1;grid-row:2;white-space:normal}
-  .rc-r b{grid-column:2;grid-row:1/3;align-self:center}
+  .rc-r b{grid-column:2;grid-row:1/3;align-self:center;white-space:normal;max-width:8.5em}
 }
 .fixed{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--gray-700)}
 .fixed b{font-size:14px;color:var(--ink)}
+
+/* 08 how we work */
+.wk{position:relative;margin-top:22px;background:var(--paper);border-radius:16px;padding:8px 28px 8px 28px}
+.wk-rail{position:absolute;left:40px;top:74px;bottom:40px;width:2px;background:var(--line)}
+.wk-rail i{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0))}
+.wk-h,.wk-r{display:grid;grid-template-columns:230px 1fr 1fr 1fr;gap:24px}
+.wk-h{padding:18px 0 12px;font-size:13px;font-weight:600;color:var(--gray-500);border-bottom:1px solid var(--line)}
+.wk-r{padding:20px 0;border-bottom:1px solid var(--line);position:relative}
+.wk-r:last-child{border-bottom:0}
+.wk-s{display:flex;gap:16px;align-items:baseline;position:relative;z-index:1}
+.wk-s .dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:1.5px solid #B9BCC0;transform:translateY(2px);transition:background .4s,border-color .4s}
+.wk-r.on .wk-s .dot{background:var(--accent);border-color:var(--accent)}
+.wk-s b{font-size:16px;font-weight:600}
+.wk-c{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.wk-c b{color:var(--ink);font-weight:600}
+.wk-c.empty{color:#9A9EA3}
+.wk-c.wk-span{grid-column:2/5;background:var(--accent-soft);color:var(--accent);font-weight:600;border-radius:10px;padding:10px 16px}
+.wk-two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.wk-two .ticks li{color:var(--ink-2);font-size:15.5px;line-height:1.55}
+.wk-res{margin-top:32px;font-size:clamp(18px,1.7vw,22px);line-height:1.55;max-width:860px;color:var(--ink)}
+.svc2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:18px}
+.svc2 h4{font-size:15px;font-weight:600;margin-bottom:10px}
+.svc-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.svc-chips li{background:var(--paper);border-radius:18px;padding:6px 13px;font-size:14px;color:var(--ink-2)}
+@media (max-width:980px){
+  .wk-h,.wk-r{grid-template-columns:180px 1fr 1fr 1fr;gap:16px}
+  .wk-two,.svc2{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:760px){
+  .wk{padding:4px 18px 4px 18px}
+  .wk-h{display:none}
+  .wk-r{display:block;padding:18px 0 18px 30px}
+  .wk-rail{left:24px;top:28px;bottom:28px}
+  .wk-s{margin-left:-30px;gap:16px}
+  .wk-c{margin-top:10px}
+  .wk-c.empty{display:none}
+  .wk-c::before{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin-bottom:2px}
+  html[lang=ru] .wk-c[data-ru]::before{content:attr(data-ru)}
+  html[lang=en] .wk-c[data-en]::before{content:attr(data-en)}
+  .wk-c.wk-span{margin-top:10px}
+}
+
+table.ex{min-width:760px;table-layout:fixed}
+table.ex th:first-child{width:20%}
+table.ex tbody th{font-weight:600;color:var(--ink);font-size:15px}
+table.ex td{font-size:15px;line-height:1.5;color:var(--ink-2)}
+table.ex td.empty{color:#9A9EA3}
+.ticks li.bonus{background:var(--accent-soft);border-radius:10px;padding:10px 14px 10px 36px;color:var(--ink)}
+.ticks li.bonus::before{left:14px;top:1.3em}
+.ticks li.bonus b{color:var(--accent);font-weight:600}
+@media (max-width:620px){
+  table.ex{min-width:0;table-layout:auto}
+  table.ex thead{display:none}
+  table.ex tr{display:block;border-bottom:1px solid var(--line)}
+  table.ex th,table.ex td{display:block;width:auto!important;border:0;padding:6px 18px}
+  table.ex tbody th{padding-top:18px;font-size:16px}
+  table.ex td.empty{display:none}
+  table.ex td:last-child{padding-bottom:18px}
+  table.ex td::before{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:6px 0 2px}
+  html[lang=ru] table.ex td::before{content:attr(data-ru)}
+  html[lang=en] table.ex td::before{content:attr(data-en)}
+}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -660,7 +722,7 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
   <div class="toc-g">
     <div><h4><span class="ru">Ситуация</span><span class="en">The situation</span></h4><ol><li><a href="#s01"><b>01</b><span class="ru">Коротко о предложении</span><span class="en">The proposal in brief</span></a></li><li><a href="#s02"><b>02</b><span class="ru">Что уже есть у CCS</span><span class="en">What CCS already has</span></a></li><li><a href="#s03"><b>03</b><span class="ru">Рынок и конкуренты</span><span class="en">Market and competitors</span></a></li></ol></div>
     <div><h4><span class="ru">Решение</span><span class="en">The solution</span></h4><ol><li><a href="#s04"><b>04</b><span class="ru">Зачем маркетинг, если продают агенты</span><span class="en">Why marketing when agents sell</span></a></li><li><a href="#s05"><b>05</b><span class="ru">Продвижение по типам объектов</span><span class="en">Promotion by property type</span></a></li><li><a href="#s06"><b>06</b><span class="ru">Экономика и калькулятор</span><span class="en">Economics and calculator</span></a></li></ol></div>
-    <div><h4><span class="ru">Как работаем</span><span class="en">How we work</span></h4><ol><li><a href="#s07"><b>07</b><span class="ru">Контроль вложений</span><span class="en">Investment control</span></a></li><li><a href="#s08"><b>08</b><span class="ru">Форматы и цены</span><span class="en">Options and prices</span></a></li><li><a href="#s09"><b>09</b><span class="ru">Обо мне и следующий шаг</span><span class="en">About me and next step</span></a></li></ol></div>
+    <div><h4><span class="ru">Как работаем</span><span class="en">How we work</span></h4><ol><li><a href="#s07"><b>07</b><span class="ru">Форматы и цены</span><span class="en">Options and prices</span></a></li><li><a href="#s08"><b>08</b><span class="ru">Как мы работаем</span><span class="en">How we work</span></a></li><li><a href="#s09"><b>09</b><span class="ru">Обо мне и следующий шаг</span><span class="en">About me and next step</span></a></li></ol></div>
   </div>
 </div></nav>
 
@@ -673,7 +735,7 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
       <div class="sum-r"><div class="sum-k"><span class="ru">Что видим</span><span class="en">What we see</span></div><div class="sum-v"><span class="ru">CCS строит с 1997 года и продаёт в основном через агентов. Рынок растёт, новостроек становится больше, а конкуренты вкладываются в бренд, рекламу и работу с агентами. Снаружи CCS видно мало: рекламы нет, LinkedIn не обновлялся с 2023 года, в Instagram около 1 000 подписчиков против 6–10 тысяч у лидеров.</span><span class="en">CCS has been building since 1997 and sells mostly through agents. The market is growing, there are more new builds, and competitors invest in brand, ads and agent relations. From the outside CCS shows little: no ads, LinkedIn silent since 2023, about 1,000 Instagram followers against 6–10 thousand for the leaders.</span></div></div>
       <div class="sum-r"><div class="sum-k"><span class="ru">Что предлагаем</span><span class="en">What we propose</span></div><div class="sum-v"><span class="ru">Выстроить маркетинг застройщика: имя CCS, которому доверяют покупатели и агенты, и свой способ продвижения для каждого типа объектов — жилья, премиума и офисов.</span><span class="en">Build developer marketing: a CCS name that buyers and agents trust, plus a dedicated way to promote each property type — homes, premium and offices.</span></div></div>
       <div class="sum-r"><div class="sum-k"><span class="ru">Почему окупается</span><span class="en">Why it pays off</span></div><div class="sum-v"><span class="ru">Одна дополнительная продажа квартиры даёт €125–150 тыс. прибыли: меньшая цифра — если покупатель пришёл через агента. Это в полтора-два раза больше годового бюджета на маркетинг в €80 тыс.</span><span class="en">One extra apartment sale brings €125–150k in profit; the lower figure applies if the buyer came through an agent. That is 1.5–2 times an annual marketing budget of €80k.</span></div></div>
-      <div class="sum-r"><div class="sum-k"><span class="ru">С чего начать</span><span class="en">Where to start</span></div><div class="sum-v"><span class="ru">Первая кампания под один объект: 3 недели, €1 000 (раздел 08). Дальше — ежемесячное руководство маркетингом.</span><span class="en">A first campaign for one property: 3 weeks, €1,000 (section 8). Then monthly marketing leadership.</span></div></div>
+      <div class="sum-r"><div class="sum-k"><span class="ru">С чего начать</span><span class="en">Where to start</span></div><div class="sum-v"><span class="ru">Первая кампания под один объект: 3 недели, €1 000 (раздел 07). Дальше — ежемесячное руководство маркетингом.</span><span class="en">A first campaign for one property: 3 weeks, €1,000 (section 7). Then monthly marketing leadership.</span></div></div>
     </div>
   </div>
 </section>
@@ -934,30 +996,10 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
   </div>
 </section>
 
-<!-- 08 -->
+<!-- 09 -->
 <section id="s07">
   <div class="wrap">
-    <div class="num">07 · <span class="ru">Контроль вложений</span><span class="en">Investment control</span></div>
-    <h2><span class="ru">Каждая кампания проходит один и тот же цикл</span><span class="en">Every campaign goes through the same cycle</span></h2>
-    <p class="lead"><span class="ru">Кампанией называем любое вложение: рекламу, обзоры у блогеров, программу для агентов, рассылку презентации инвесторам.</span><span class="en">A campaign is any investment: ads, blogger reviews, an agent programme, an investor presentation mailout.</span></p>
-    <div class="cycle" id="cyc"><span class="cl"><i></i></span>
-      <div><h3><span class="ru">Гипотеза</span><span class="en">Hypothesis</span></h3><p><span class="ru">Что проверяем и почему это должно сработать.</span><span class="en">What we test and why it should work.</span></p></div>
-      <div><h3><span class="ru">Ограниченный бюджет</span><span class="en">Limited budget</span></h3><p><span class="ru">Ровно столько, сколько нужно, чтобы получить ответ.</span><span class="en">Exactly what is needed to get an answer.</span></p></div>
-      <div><h3><span class="ru">Критерий успеха</span><span class="en">Success criterion</span></h3><p><span class="ru">Согласован заранее: качество спроса и коммерческий результат, а не клики.</span><span class="en">Agreed upfront: demand quality and commercial outcome, not clicks.</span></p></div>
-      <div><h3><span class="ru">Решение</span><span class="en">Decision</span></h3><p><span class="ru">Масштабировать, исправить или остановить.</span><span class="en">Scale, fix or stop.</span></p></div>
-    </div>
-    <ul class="ticks mt-m">
-      <li><span class="ru">Ежемесячный отчёт: что останавливаем, что продолжаем, что запускаем.</span><span class="en">Monthly report: what we stop, what we continue, what we start.</span></li>
-      <li><span class="ru">Рекламный бюджет идёт отдельной строкой на стороне CCS: мы им управляем, но не включаем в гонорар.</span><span class="en">Ad budget is a separate line on CCS’s side: we manage it, but never fold it into our fee.</span></li>
-      <li><span class="ru">Ничего не запускаем без согласованного критерия остановки.</span><span class="en">Nothing launches without an agreed stop rule.</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 09 -->
-<section id="s08">
-  <div class="wrap">
-    <div class="num">08 · <span class="ru">Форматы сотрудничества</span><span class="en">Partnership options</span></div>
+    <div class="num">07 · <span class="ru">Форматы сотрудничества</span><span class="en">Partnership options</span></div>
     <h2><span class="ru">Начинаем с малого, дальше решаем по результату</span><span class="en">Start small, then decide on results</span></h2>
     <div class="start">
       <div>
@@ -979,6 +1021,37 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
   </div>
 </section>
 
+<!-- 10 -->
+<section id="s08">
+  <div class="wrap">
+    <div class="num">08 · <span class="ru">Как мы работаем</span><span class="en">How we work</span></div>
+    <h2><span class="ru">Стратегия и план — на моей стороне, исполнение — совместно с командой CCS</span><span class="en">Strategy and planning on my side, execution together with the CCS team</span></h2>
+    <h3 class="sub-h mt-m"><span class="ru">Цикл работы</span><span class="en">The work cycle</span></h3>
+    <div class="wk" id="wk"><span class="wk-rail"><i></i></span>
+      <div class="wk-h"><div></div><div><span class="ru">Мария</span><span class="en">Maria</span></div><div><span class="ru">Команда CCS</span><span class="en">CCS team</span></div><div><span class="ru">Подрядчики</span><span class="en">Contractors</span></div></div>
+      <div class="wk-r"><div class="wk-s"><span class="dot"></span><b><span class="ru">1. Исследование и стратегия</span><span class="en">1. Research and strategy</span></b></div><div class="wk-c" data-ru="Мария" data-en="Maria"><span class="ru">Исследование рынка и конкурентов, интервью с покупателями и агентами, стратегия, прогноз эффекта</span><span class="en">Market and competitor research, interviews with buyers and agents, strategy, impact forecast</span></div><div class="wk-c" data-ru="Команда CCS" data-en="CCS team"><span class="ru">Данные по объектам и продажам, обсуждение стратегии</span><span class="en">Property and sales data, strategy discussion</span></div><div class="wk-c empty">—</div></div><div class="wk-r"><div class="wk-s"><span class="dot"></span><b><span class="ru">2. План на месяц</span><span class="en">2. Monthly plan</span></b></div><div class="wk-c" data-ru="Мария" data-en="Maria"><span class="ru">Подробный план: задачи, порядок, сроки и ожидаемый результат по каждой; бюджет по задачам; распределение между командой и подрядчиками; брифы для подрядчиков; прогноз загрузки</span><span class="en">A detailed plan: tasks, order, deadlines and the expected result for each; budget per task; split between the team and contractors; contractor briefs; workload forecast</span></div><div class="wk-c" data-ru="Команда CCS" data-en="CCS team"><span class="ru">Оценка сроков по своим задачам, подтверждение плана, ведение задач в общем трекере</span><span class="en">Estimating deadlines for their own tasks, confirming the plan, tracking tasks in a shared tracker</span></div><div class="wk-c" data-ru="Подрядчики" data-en="Contractors"><span class="ru">Оценка сроков и стоимости по брифу</span><span class="en">Estimating time and cost against the brief</span></div></div><div class="wk-r"><div class="wk-s"><span class="dot"></span><b><span class="ru">3. Согласование</span><span class="en">3. Approval</span></b></div><div class="wk-c wk-span"><span class="ru">План и бюджет утверждает руководство CCS</span><span class="en">CCS management approves the plan and budget</span></div></div><div class="wk-r"><div class="wk-s"><span class="dot"></span><b><span class="ru">4. Запуск</span><span class="en">4. Launch</span></b></div><div class="wk-c" data-ru="Мария" data-en="Maria"><span class="ru">Посыл и ключевые сообщения кампании; проверка материалов перед запуском; участие в ключевые моменты, например на старте рекламы</span><span class="en">The campaign’s core message and key messages; review of materials before launch; involvement at key moments, such as an ad campaign launch</span></div><div class="wk-c" data-ru="Команда CCS" data-en="CCS team"><span class="ru">Тексты по утверждённому посылу; <b>контент:</b> публикации, сторис, Reels и видео, карусели, объявления, рассылки, презентации объектов; публикации по контент-плану; работа с блогерами и агентами; правки сайта и CRM</span><span class="en">Copy based on the approved message; <b>content:</b> posts, stories, Reels and video, carousels, ads, email campaigns, property presentations; posting to the content plan; work with bloggers and agents; website and CRM updates</span></div><div class="wk-c" data-ru="Подрядчики" data-en="Contractors"><span class="ru">Реклама в Meta и Google на старте; съёмка и продакшн по необходимости</span><span class="en">Meta and Google ads at the start; filming and production as needed</span></div></div><div class="wk-r"><div class="wk-s"><span class="dot"></span><b><span class="ru">5. Заявки</span><span class="en">5. Leads</span></b></div><div class="wk-c empty">—</div><div class="wk-c" data-ru="Команда CCS" data-en="CCS team"><span class="ru">Ответ на заявки в течение рабочего дня, статусы сделок в CRM (отдел продаж)</span><span class="en">Replies to leads within the working day, deal statuses in CRM (sales team)</span></div><div class="wk-c empty">—</div></div><div class="wk-r"><div class="wk-s"><span class="dot"></span><b><span class="ru">6. Аналитика и решения</span><span class="en">6. Analytics and decisions</span></b></div><div class="wk-c" data-ru="Мария" data-en="Maria"><span class="ru">Учёт заявок от кампании до сделки, сводная таблица; ежемесячный отчёт и презентация для руководства; подготовка встречи по решениям: что останавливаем, продолжаем, масштабируем</span><span class="en">Tracking leads from campaign to deal, a summary table; monthly report and presentation for management; preparing the decision meeting: what we stop, continue and scale</span></div><div class="wk-c" data-ru="Команда CCS" data-en="CCS team"><span class="ru">Данные из CRM, участие в разборе</span><span class="en">CRM data, joining the review</span></div><div class="wk-c" data-ru="Подрядчики" data-en="Contractors"><span class="ru">Данные рекламных кабинетов</span><span class="en">Ad account data</span></div></div>
+    </div>
+    <p class="small mt-s"><span class="ru">Цикл повторяется каждый месяц. При необходимости ведение рекламы переходит от подрядчика к команде.</span><span class="en">The cycle repeats every month. If needed, ad management moves from the contractor to the team.</span></p>
+    <h3 class="sub-h mt-l"><span class="ru">Примеры: как делим задачи</span><span class="en">Examples: how tasks are split</span></h3>
+    <div class="tbl-wrap">
+      <table class="ex">
+        <thead><tr><th><span class="ru">Задача</span><span class="en">Task</span></th><th><span class="ru">Мария</span><span class="en">Maria</span></th><th><span class="ru">Команда CCS</span><span class="en">CCS team</span></th><th><span class="ru">Подрядчики</span><span class="en">Contractors</span></th></tr></thead>
+        <tbody><tr><th><span class="ru">Рассылки</span><span class="en">Email campaigns</span></th><td data-ru="Мария" data-en="Maria"><span class="ru">План и сценарии цепочек</span><span class="en">Plan and sequence scenarios</span></td><td data-ru="Команда CCS" data-en="CCS team"><span class="ru">Подготовка писем и запуск</span><span class="en">Writing and sending the emails</span></td><td data-ru="Подрядчики" data-en="Contractors" class="empty">—</td></tr><tr><th><span class="ru">Рекламная кампания</span><span class="en">Ad campaign</span></th><td data-ru="Мария" data-en="Maria"><span class="ru">Стратегия, медиаплан, посыл</span><span class="en">Strategy, media plan, core message</span></td><td data-ru="Команда CCS" data-en="CCS team"><span class="ru">Материалы для объявлений</span><span class="en">Ad materials</span></td><td data-ru="Подрядчики" data-en="Contractors"><span class="ru">Запуск и ведение</span><span class="en">Launch and management</span></td></tr><tr><th><span class="ru">Продвижение объекта</span><span class="en">Promoting a property</span></th><td data-ru="Мария" data-en="Maria"><span class="ru">Выбор каналов и посыл</span><span class="en">Channel choice and core message</span></td><td data-ru="Команда CCS" data-en="CCS team"><span class="ru">Контент для выбранных каналов</span><span class="en">Content for the chosen channels</span></td><td data-ru="Подрядчики" data-en="Contractors"><span class="ru">Реклама, съёмка</span><span class="en">Ads, filming</span></td></tr><tr><th><span class="ru">Блогеры</span><span class="en">Bloggers</span></th><td data-ru="Мария" data-en="Maria"><span class="ru">Подбор блогеров, условия сотрудничества и бриф</span><span class="en">Selecting bloggers, terms and the brief</span></td><td data-ru="Команда CCS" data-en="CCS team"><span class="ru">Связь с блогерами, договорённости на согласованных условиях, согласование публикаций</span><span class="en">Contacting bloggers, agreeing on the approved terms, approving posts</span></td><td data-ru="Подрядчики" data-en="Contractors" class="empty">—</td></tr></tbody>
+      </table>
+    </div>
+    <div class="wk-two mt-l">
+      <div><h3 class="sub-h"><span class="ru">Что входит в стратегию</span><span class="en">What the strategy includes</span></h3><ul class="ticks"><li><span class="ru">Портрет покупателя каждого объекта и основные сообщения</span><span class="en">Buyer profile for each property and the key messages</span></li><li><span class="ru">Каналы продвижения и бюджет по каждому</span><span class="en">Promotion channels and the budget for each</span></li><li><span class="ru">Прогноз эффекта по каждой кампании: заявки, показы, продажи, стоимость заявки и продажи</span><span class="en">Impact forecast for each campaign: leads, viewings, sales, cost per lead and per sale</span></li><li><span class="ru">Критерии успеха: для кампаний — пороги, при которых мы останавливаем кампанию или увеличиваем бюджет; для проектных задач — что должно быть запущено к сроку, например цепочки рассылок или число статей в месяц</span><span class="en">Success criteria: for campaigns, the thresholds at which we stop a campaign or increase its budget; for project tasks, what must be launched by the deadline, such as email sequences or a number of articles per month</span></li></ul></div>
+      <div><h3 class="sub-h"><span class="ru">Формат работы</span><span class="en">How we work together</span></h3><ul class="ticks"><li><span class="ru">Постоянная связь в мессенджерах, ответ в течение рабочего дня</span><span class="en">Ongoing contact via messengers, replies within the working day</span></li><li><span class="ru">Две рабочие встречи в неделю для синхронизации по задачам</span><span class="en">Two working meetings a week to sync on tasks</span></li><li><span class="ru">Ежемесячный отчёт для руководства: результат в сравнении с прогнозом и план на следующий месяц</span><span class="en">A monthly report for management: results against the forecast and the plan for next month</span></li><li><span class="ru">Объём работ фиксируем в плане месяца с прогнозом загрузки; задачи сверх плана — по согласованию</span><span class="en">Scope is set in the monthly plan with a workload forecast; tasks beyond the plan are agreed separately</span></li><li><span class="ru">Брифы, чек-листы запуска и шаблон отчёта остаются у команды</span><span class="en">Briefs, launch checklists and the report template stay with the team</span></li><li class="bonus"><span class="ru"><b>Бонус для развития команды:</b> раз в месяц — встреча, посвящённая ИИ в маркетинге. Новые инструменты, разбор конкретного навыка, обмен находками и план, что изучать дальше</span><span class="en"><b>Team development bonus:</b> a monthly session on AI in marketing. New tools, a hands-on look at one skill, sharing finds and a plan for what to learn next</span></li></ul></div>
+    </div>
+    <h3 class="sub-h mt-l"><span class="ru">Дополнительные услуги</span><span class="en">Additional services</span></h3>
+    <p class="small mt-s"><span class="ru">Подключаются по необходимости, стоимость рассчитывается под задачу.</span><span class="en">Added as needed, priced per task.</span></p>
+    <div class="svc2">
+      <div><h4><span class="ru">Базовые</span><span class="en">Core</span></h4><ul class="svc-chips"><li><span class="ru">Позиционирование и платформа бренда</span><span class="en">Brand positioning and platform</span></li><li><span class="ru">Фирменный стиль и шаблоны</span><span class="en">Visual identity and templates</span></li><li><span class="ru">Контент-план и ведение соцсетей</span><span class="en">Content plan and social media</span></li><li><span class="ru">Реклама в Meta и Google</span><span class="en">Meta and Google ads</span></li><li><span class="ru">SEO и видимость в ИИ-ассистентах</span><span class="en">SEO and AI-assistant visibility</span></li><li><span class="ru">Посадочные страницы и тестирование офферов</span><span class="en">Landing pages and offer testing</span></li><li><span class="ru">Email- и WhatsApp-рассылки</span><span class="en">Email and WhatsApp campaigns</span></li><li><span class="ru">PR и публикации в медиа</span><span class="en">PR and media coverage</span></li><li><span class="ru">Сквозная аналитика</span><span class="en">End-to-end analytics</span></li></ul></div>
+      <div><h4><span class="ru">Для недвижимости</span><span class="en">For real estate</span></h4><ul class="svc-chips"><li><span class="ru">Фото-, видео- и аэросъёмка</span><span class="en">Photo, video and drone shoots</span></li><li><span class="ru">3D-туры и онлайн-показы</span><span class="en">3D tours and online viewings</span></li><li><span class="ru">Интерактивный выбор квартиры на сайте</span><span class="en">Interactive apartment selector</span></li><li><span class="ru">Видео с лицом бренда</span><span class="en">Brand-face video</span></li><li><span class="ru">Блогеры-риелторы</span><span class="en">Realtor bloggers</span></li><li><span class="ru">Программа для агентов</span><span class="en">Agent programme</span></li><li><span class="ru">Вебинары для покупателей</span><span class="en">Buyer webinars</span></li><li><span class="ru">Международные порталы недвижимости</span><span class="en">International property portals</span></li><li><span class="ru">Инвестиционные материалы</span><span class="en">Investor materials</span></li><li><span class="ru">ИИ-ассистент на сайте и в WhatsApp</span><span class="en">AI assistant on the website and WhatsApp</span></li><li><span class="ru">Отзывы и кейсы покупателей</span><span class="en">Buyer reviews and case studies</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
 <!-- 11 -->
 <section id="s09">
   <div class="wrap">
@@ -991,7 +1064,6 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
           <li><span class="ru">Больше 10 лет в маркетинге.</span><span class="en">10+ years in marketing.</span></li>
           <li><span class="ru">Работала с клиентской базой 11 млн (Спортмастер).</span><span class="en">Worked with a customer base of 11 million (Sportmaster).</span></li>
           <li><span class="ru">Работаю с проверенной командой экспертов и подключаю их под задачу.</span><span class="en">I work with a trusted team of experts and bring them in as the task requires.</span></li>
-          <li><span class="ru">Работаю вместе с командой CCS, а не вместо неё: аналитика, приоритеты, постановка задач, контроль, эксперименты.</span><span class="en">I work with the CCS team, not instead of it: analytics, priorities, briefs, control, experiments.</span></li>
         </ul>
       </div>
       <div class="card">
@@ -1081,7 +1153,7 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
   document.querySelectorAll('section:not(.hero) h2').forEach(function(h){
     var parts=h.querySelectorAll('.ru,.en'); if(parts.length){parts.forEach(split)}else{split(h)} h.classList.add('sw');
   });
-  var sel='section:not(.hero) .num,section:not(.hero) .lead,.sum-r,.grid>*,.mkt,.delay,.callout,.ai-row,.bridge,.jr,.jrv-lane,.jr-concl,.sub-h,.tabs,.m-dev,.vtext,.big-claim>*,.calc,.cycle>div,.ticks,.start,.plan,.about>*,.legend,.toc-g>div';
+  var sel='section:not(.hero) .num,section:not(.hero) .lead,.sum-r,.grid>*,.mkt,.delay,.callout,.ai-row,.wk,.wk-two>div,.wk-res,.svc2>div,.bridge,.jr,.jrv-lane,.jr-concl,.sub-h,.tabs,.m-dev,.vtext,.big-claim>*,.calc,.cycle>div,.ticks,.start,.plan,.about>*,.legend,.toc-g>div';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(el){el.classList.add('rv');var sib=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('rv')});var k=sib.indexOf(el);if(k>0)el.style.transitionDelay=Math.min(k*80,400)+'ms'});
   var pend=els.concat([].slice.call(document.querySelectorAll('.sw')));
@@ -1104,6 +1176,8 @@ table.chk td.fix{background:#FBF7F7;color:var(--ink)}
       ol.querySelector('.rail').style.setProperty('--p',p);
       ol.querySelectorAll('li').forEach(function(li){li.classList.toggle('on',RM||li.getBoundingClientRect().top<vh*0.7)});
     });
+    var wk=document.getElementById('wk');
+    if(wk){var r3=wk.getBoundingClientRect(),p3=RM?1:clamp((vh*0.7-r3.top)/(r3.height*0.85));var ds=wk.querySelectorAll('.wk-s .dot'),rl=wk.querySelector('.wk-rail'),a0=ds[0].getBoundingClientRect(),a1=ds[ds.length-1].getBoundingClientRect();rl.style.left=(a0.left-r3.left+a0.width/2-1)+'px';rl.style.top=(a0.top-r3.top+a0.height/2)+'px';rl.style.bottom='auto';rl.style.height=(a1.top-a0.top)+'px';rl.style.setProperty('--p',p3);wk.querySelectorAll('.wk-r').forEach(function(row){row.classList.toggle('on',RM||row.getBoundingClientRect().top<vh*0.7)})}
     if(cyc){
       var r2=cyc.getBoundingClientRect(),p2=RM?1:clamp((vh*0.8-r2.top)/(vh*0.35));
       cyc.querySelector('.cl').style.setProperty('--p',p2);
