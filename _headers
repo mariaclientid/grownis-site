@@ -16,3 +16,6 @@
 
 /stylianides/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/exclusive-travel/*
+  X-Robots-Tag: noindex, nofollow, noarchive
