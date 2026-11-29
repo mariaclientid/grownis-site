@@ -19,3 +19,6 @@
 
 /exclusive-travel/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/maria-bratchikova/*
+  X-Robots-Tag: noindex, nofollow, noarchive
